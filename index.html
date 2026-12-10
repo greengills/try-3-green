@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREENGILLINK | Art Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <header>
+        <!-- Left Hamburger Dropdown Menu -->
+        <div class="menu-wrapper">
+            <button class="hamburger-btn" id="menu-toggle" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="dropdown-content" id="menu-dropdown">
+                <button data-filter="portfolio" class="active">Portfolio</button>
+                <button data-filter="digital">Digital</button>
+                <button data-filter="traditional">Traditional</button>
+            </div>
+        </div>
+
+        <!-- Centered Brand Wordmark -->
+        <div class="brand">GREENGILLINK</div>
+
+        <!-- Right Circular Instagram Link -->
+        <a href="https://www.instagram.com/greengillink/" target="_blank" rel="noopener noreferrer" class="ig-link" aria-label="Greengillink Instagram">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+        </a>
+    </header>
+
+    <!-- Private Artist Upload Dashboard (Hidden from visitors until password unlocked) -->
+    <section id="admin-panel" aria-hidden="true">
+        <div class="admin-header">
+            <h3>Artist Upload Dashboard</h3>
+            <button id="logout-btn" class="btn-danger" type="button">Log Out</button>
+        </div>
+        <form id="upload-form">
+            <div class="form-group">
+                <label for="art-title">Artwork Title</label>
+                <input type="text" id="art-title" required placeholder="e.g., Swamp Study 01">
+            </div>
+            <div class="form-group">
+                <label for="art-category">Category</label>
+                <select id="art-category" required>
+                    <option value="digital">Digital</option>
+                    <option value="traditional">Traditional</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="art-file">Select Image</label>
+                <input type="file" id="art-file" accept="image/*" required>
+            </div>
+            <button type="submit" class="btn-primary" id="upload-submit">Upload Artwork</button>
+            <p id="upload-status" class="status-text"></p>
+        </form>
+    </section>
+
+    <main>
+        <h2 class="section-header" id="gallery-heading">Portfolio</h2>
+        <div class="gallery-grid" id="gallery-grid"></div>
+    </main>
+
+    <!-- Fullscreen Lightbox Modal for Visitors & Artist -->
+    <div id="lightbox-modal" class="modal-overlay" aria-hidden="true">
+        <div class="lightbox-content">
+            <button id="lightbox-close" class="modal-close" aria-label="Close preview">&times;</button>
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-caption">
+                <h3 id="lightbox-title"></h3>
+                <span id="lightbox-category" class="art-category"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Artist Password Login Modal -->
+    <div id="login-modal" class="modal-overlay" aria-hidden="true">
+        <div class="login-box">
+            <button id="login-close" class="modal-close" aria-label="Close login">&times;</button>
+            <h3>Artist Login</h3>
+            <p class="login-hint">Visitors can browse freely. Enter password to manage artworks.</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="artist-password">Password</label>
+                    <input type="password" id="artist-password" required placeholder="Enter artist password">
+                </div>
+                <p id="login-error" class="error-text"></p>
+                <button type="submit" class="btn-primary full-width">Unlock Upload Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 GREENGILLINK</p>
+        <button id="owner-login-btn" type="button">Artist Login</button>
+    </footer>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
